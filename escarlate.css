@@ -1,0 +1,108 @@
+/* === ESCARLATE — template de postagem (marfim, carmesim e ouro) === prefixo esc- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+.esc-card{--a:#b3122b;--a2:#7d0b1d;--g:#c9a45c;--paper:#f6efe4;--ink:#2b1b1d;--mut:#7d6a68;--box:#efe3d3;--line:rgba(201,164,92,.45);--b:#7d0b1d;--i:#5c2a31;--h:#7d0b1d;--at:#b3122b;
+  position:relative;box-sizing:border-box;width:100%;max-width:720px;margin:18px auto;background:var(--paper);color:var(--ink);overflow:hidden;
+  font-family:'Lora',Georgia,'Times New Roman',serif;font-size:15px;line-height:1.75;text-align:left;border-radius:3px;
+  box-shadow:0 0 0 1px var(--g),0 0 0 5px var(--paper),0 0 0 6px rgba(201,164,92,.6),0 18px 54px rgba(0,0,0,.5),0 0 60px rgba(179,18,43,.18)}
+.esc-card *,.esc-card *::before,.esc-card *::after{box-sizing:border-box}
+.esc-card img{border:0;max-width:100%}
+
+/* fita no canto */
+.esc-card::before{content:"";position:absolute;left:30px;top:0;width:16px;height:70px;background:linear-gradient(90deg,var(--g) 0 2px,var(--a2) 2px,var(--a) 50%,var(--a2) calc(100% - 2px),var(--g) calc(100% - 2px));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:6;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+
+/* capa */
+.esc-top{position:relative}
+.esc-hero{position:relative;height:340px;overflow:hidden;background:#3a1a20}
+.esc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:saturate(1.05) contrast(1.03)}
+.esc-hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top,var(--paper) 0%,rgba(0,0,0,0) 17%)}
+
+/* pétalas */
+.esc-petals{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.esc-petals i{position:absolute;top:-24px;width:11px;height:15px;background:linear-gradient(135deg,#d6283f,var(--a2));border-radius:150% 0 150% 0;opacity:0;
+  animation:esc-fall 11s linear infinite;box-shadow:0 0 6px rgba(179,18,43,.35)}
+.esc-petals i:nth-child(1){left:8%;animation-delay:0s;animation-duration:12s}
+.esc-petals i:nth-child(2){left:20%;animation-delay:3.2s;animation-duration:10s;width:9px;height:12px}
+.esc-petals i:nth-child(3){left:34%;animation-delay:6s;animation-duration:13s}
+.esc-petals i:nth-child(4){left:51%;animation-delay:1.4s;animation-duration:11s;width:8px;height:11px}
+.esc-petals i:nth-child(5){left:66%;animation-delay:4.6s;animation-duration:12.5s}
+.esc-petals i:nth-child(6){left:79%;animation-delay:8s;animation-duration:10.5s;width:10px;height:13px}
+.esc-petals i:nth-child(7){left:91%;animation-delay:2.4s;animation-duration:13.5s;width:8px;height:11px}
+@keyframes esc-fall{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.9}50%{transform:translate(26px,170px) rotate(160deg)}90%{opacity:.8}100%{transform:translate(-14px,340px) rotate(340deg);opacity:0}}
+
+/* selo de cera */
+.esc-seal{position:absolute;left:36px;bottom:-34px;width:68px;height:68px;z-index:5;display:flex;align-items:center;justify-content:center;
+  border-radius:48% 52% 50% 50% / 52% 48% 52% 48%;color:#f6e7c6;font:700 30px/1 'Cormorant Garamond',Georgia,serif;
+  background:radial-gradient(circle at 34% 28%,#e03049,var(--a) 52%,var(--a2));
+  box-shadow:0 5px 14px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.12),inset 0 0 0 6px rgba(0,0,0,.1);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+/* título */
+.esc-titlebox{padding:14px 34px 16px 122px;min-height:76px;position:relative}
+.esc-title{font:600 36px/1.08 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;color:var(--h)}
+.esc-sub{margin-top:3px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-style:italic}
+.esc-titlebox::after{content:"";position:absolute;left:34px;right:34px;bottom:0;height:1px;background:linear-gradient(90deg,var(--g),rgba(201,164,92,.1))}
+
+/* barras */
+.esc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:18px 34px 6px}
+.esc-stat{min-width:0}
+.esc-k{display:flex;justify-content:space-between;align-items:baseline;font:700 11px/1 'Lora',serif;letter-spacing:.22em;color:var(--h)}
+.esc-v{font:500 12px/1 'Lora',serif;letter-spacing:.04em;color:var(--mut)}
+.esc-track{position:relative;height:5px;margin-top:7px;background:rgba(128,128,128,.28);border-radius:3px}
+.esc-fill{position:relative;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--a2),var(--a))}
+.esc-fill::after{content:"";position:absolute;right:-4px;top:-2px;width:8px;height:8px;background:var(--g);transform:rotate(45deg);box-shadow:0 0 0 1.5px var(--paper)}
+.esc-fill.esc-ea{background:linear-gradient(90deg,#9a7a32,var(--g))}
+.esc-fill.esc-san{background:linear-gradient(90deg,#8a5a68,#c493a3)}
+
+/* texto */
+.esc-body{padding:20px 34px 28px}
+.esc-tag{display:inline-block;margin-bottom:14px;padding:3px 12px 2px;border:1px solid var(--at);color:var(--at);font:700 10.5px/1.6 'Lora',serif;letter-spacing:.24em;text-transform:uppercase}
+.esc-tx{text-align:justify;hyphens:auto}
+.esc-tx::first-letter{float:left;font:700 3.6em/.78 'Cormorant Garamond',Georgia,serif;color:var(--at);padding:7px 9px 0 0}
+.esc-card .esc-tx i{font-style:italic;color:var(--i)}
+.esc-card .esc-tx b{font-weight:600;color:var(--b)}
+.esc-card .esc-tx u{text-decoration-color:var(--at);text-underline-offset:3px}
+.esc-card .esc-tx s{text-decoration:line-through;text-decoration-color:var(--a);opacity:.7}
+
+/* gaveta */
+.esc-drawer{margin:0 34px 4px;border-top:1px dashed var(--line)}
+.esc-drawer>summary{list-style:none;cursor:pointer;outline:none;padding:15px 0;display:flex;align-items:center;gap:10px;color:var(--h);font:700 11px/1 'Lora',serif;letter-spacing:.26em}
+.esc-drawer>summary::-webkit-details-marker{display:none}
+.esc-drawer>summary::before{content:"";width:8px;height:8px;background:var(--a);transform:rotate(45deg);transition:transform .25s}
+.esc-drawer>summary::after{content:attr(data-label)}
+.esc-drawer[open]>summary::before{transform:rotate(135deg);background:var(--g)}
+.esc-content{padding:2px 0 22px}
+.esc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.esc-box{background:var(--box);border:1px solid var(--line);border-left:3px solid var(--a);padding:8px 12px;font-size:13.5px;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.esc-lbl{display:block;font:700 9.5px/1.4 'Lora',serif;letter-spacing:.24em;color:var(--mut);margin-bottom:2px}
+.esc-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.esc-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:20px;background:var(--a);color:#f9eed6;font:600 12px/1.5 'Lora',serif;letter-spacing:.06em}
+.esc-pill b{color:#ffe9b0;font-size:13px}
+.esc-sec{margin:20px 0 8px;display:flex;align-items:center;gap:12px;font:700 11px/1 'Lora',serif;letter-spacing:.26em;color:var(--h)}
+.esc-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--g),transparent)}
+.esc-item{position:relative;padding:2px 0 2px 20px;font-size:13.8px;line-height:1.6;overflow-wrap:anywhere}
+.esc-item::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;background:var(--g);transform:rotate(45deg)}
+
+/* equipamentos */
+.esc-equip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-top:4px}
+.esc-eq{display:flex;gap:12px;background:var(--box);border:1px solid var(--line);border-top:3px solid var(--a);padding:10px;min-width:0}
+.esc-eq-img{flex:none;width:78px;height:78px;border:1px solid var(--g);background:rgba(125,11,29,.12);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.esc-eq-img::before{content:"";width:12px;height:12px;background:var(--g);transform:rotate(45deg);opacity:.7}
+.esc-eq-img.esc-has::before{display:none}
+.esc-eq-pic{width:100%;height:100%;object-fit:cover;display:block}
+.esc-eq-info{min-width:0}
+.esc-eq-slot{display:block;font:700 9.5px/1.4 'Lora',serif;letter-spacing:.24em;text-transform:uppercase;color:var(--at)}
+.esc-eq-name{font:600 18px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--h);margin:1px 0 3px}
+.esc-eq-desc{font-size:12.8px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+
+/* rodapé */
+.esc-foot{height:6px;margin-top:6px;background:linear-gradient(90deg,var(--a2),var(--a) 40%,var(--g) 100%)}
+
+@media (prefers-reduced-motion:reduce){.esc-petals{display:none}}
+@media (max-width:560px){
+  .esc-hero{height:230px}
+  .esc-seal{width:56px;height:56px;font-size:25px;left:30px;bottom:-28px}
+  .esc-titlebox{padding:12px 22px 14px 100px}.esc-title{font-size:28px}
+  .esc-stats{grid-template-columns:1fr;gap:12px;padding:16px 22px 4px}
+  .esc-body{padding:18px 22px 24px}.esc-drawer{margin:0 22px 4px}.esc-grid,.esc-equip{grid-template-columns:1fr}
+}
